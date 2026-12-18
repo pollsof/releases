@@ -1,8 +1,8 @@
 {
-  "versao": "0.13.0.1",
+  "versao": "0.24.0.1",
   "obrigatorio": true,
-  "url": "https://github.com/pollsof/releases/releases/download/shop-v0.13.0.1/pollaris.shop_0_13_0_1.zip",
-  "sha256": "d63656f571b6da69c9fdab00abbbe31282c4875e44b99464b9a4ce0cd14a7082",
+  "url": "https://github.com/pollsof/releases/releases/download/shop-v0.24.0.1/pollaris.shop_0_24_0_1.zip",
+  "sha256": "79633cc90acdad3c7805ef4e49aa74fadb0f5db42815bc2bee521a155de7e918",
   "produto": "shop",
-  "commit": "7be1809f96e1d1f4bb034e32a31605feaf65136e"
+  "commit": "0f7b47ccd80b716a465582eec3788ad0af9c1130"
 }
