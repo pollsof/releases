@@ -1,263 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pollaris - Downloads</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Ubuntu', sans-serif;
-    background: #0d1117;
-    color: #e6edf3;
-    line-height: 1.5;
-  }
-
-  header {
-    background: #161b22;
-    border-bottom: 1px solid #30363d;
-    padding: 32px 0 24px;
-    text-align: center;
-  }
-
-  header img {
-    height: 40px;
-    margin-bottom: 12px;
-  }
-
-  header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: #e6edf3;
-  }
-
-  header p {
-    color: #8b949e;
-    margin-top: 4px;
-    font-size: 15px;
-  }
-
-  main {
-    max-width: 720px;
-    margin: 32px auto;
-    padding: 0 16px;
-  }
-
-  section {
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 8px;
-    margin-bottom: 24px;
-    overflow: hidden;
-  }
-
-  section h2 {
-    font-size: 14px;
-    font-weight: 700;
-    padding: 14px 20px;
-    border-bottom: 1px solid #30363d;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #0099ff;
-  }
-
-  .item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
-    border-bottom: 1px solid #21262d;
-    gap: 12px;
-  }
-
-  .item:last-child { border-bottom: none; }
-
-  .item-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .item-name {
-    font-weight: 500;
-    font-size: 15px;
-    color: #e6edf3;
-  }
-
-  .item-detail {
-    font-size: 13px;
-    color: #8b949e;
-    margin-top: 2px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    font-family: 'Ubuntu', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 6px;
-    border: 1px solid #0099ff;
-    background: transparent;
-    color: #0099ff;
-    white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
-    cursor: pointer;
-  }
-
-  .btn:hover {
-    background: #0099ff;
-    color: #fff;
-  }
-
-  .btn svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-  }
-
-  .empty {
-    padding: 20px;
-    text-align: center;
-    color: #8b949e;
-    font-size: 14px;
-  }
-
-  .loading {
-    padding: 24px;
-    text-align: center;
-    color: #8b949e;
-    font-size: 14px;
-  }
-
-  footer {
-    text-align: center;
-    padding: 24px 16px;
-    font-size: 13px;
-    color: #484f58;
-  }
-
-  @media (max-width: 480px) {
-    .item { flex-direction: column; align-items: flex-start; }
-    .btn { margin-top: 8px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Downloads | Pollaris</title>
+  <link rel="stylesheet" href="assets/releases.css">
+  <script type="module" src="assets/releases-page.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Ir para os downloads</a>
 
-<header>
-  <img src="https://www.pollaris.com.br/PollarisWhite.svg" alt="Pollaris">
-  <h1>Downloads</h1>
-  <p>Atualizações e instaladores</p>
-</header>
+  <header class="site-header">
+    <div class="page-width site-header-content">
+      <a class="brand" href="https://www.pollaris.com.br/">
+        <img src="assets/pollaris-white.svg" alt="Pollaris" width="154" height="40">
+      </a>
+      <nav class="section-nav" aria-label="Seções de downloads">
+        <a href="#atualizacoes">Atualizações</a>
+        <a href="#instaladores">Instaladores</a>
+        <a href="#api-local">API Local</a>
+        <a href="#links-uteis">Links úteis</a>
+      </nav>
+    </div>
+  </header>
 
-<main>
-  <section id="products-section">
-    <h2>Atualizações</h2>
-    <div id="products" class="loading">Carregando...</div>
-  </section>
+  <main id="conteudo" class="page-width" tabindex="-1">
+    <h1>Downloads</h1>
+    <noscript><p class="notice">Ative o JavaScript para consultar as versões e liberar os links de download.</p></noscript>
 
-  <section>
-    <h2>Instaladores</h2>
-    <div id="installers" class="loading">Carregando...</div>
-  </section>
+    <div class="catalog">
+      <div class="catalog-column">
+        <section class="catalog-panel" id="atualizacoes" aria-labelledby="titulo-atualizacoes">
+          <h2 id="titulo-atualizacoes">Atualizações</h2>
+          <ul class="download-list">
+            <li class="download-row" data-manifest="green/green.json">
+              <div><h3>Pollaris Green</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar Pollaris Green" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="shop/shop.json">
+              <div><h3>Pollaris Shop</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar Pollaris Shop" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="snack/snack.json">
+              <div><h3>Pollaris Snack</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar Pollaris Snack" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="tech/tech.json">
+              <div><h3>Pollaris Tech</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar Pollaris Tech" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="resume/version.json" data-version-key="version">
+              <div><h3>Pollaris Resume</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar Pollaris Resume" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="repasse/teste.json">
+              <div><h3>Pollaris Repasse <small>Teste</small></h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar Pollaris Repasse de teste" hidden>Baixar</a>
+            </li>
+          </ul>
+        </section>
 
-  <section>
-    <h2>Utilitários</h2>
-    <div id="utils"></div>
-  </section>
-</main>
+        <section class="catalog-panel" id="instaladores" aria-labelledby="titulo-instaladores">
+          <h2 id="titulo-instaladores">Instaladores</h2>
+          <ul class="download-list">
+            <li class="download-row" data-manifest="instaladores/instaladores/pollaris/instalador.json">
+              <div><h3>Instalador Pollaris</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar instalador Pollaris" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="instaladores/instaladores/primedata/instalador.json">
+              <div><h3>Instalador Prime Data</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action" aria-label="Baixar instalador Prime Data" hidden>Baixar</a>
+            </li>
+          </ul>
+        </section>
+      </div>
 
-<footer>Pollaris Software &amp; Solução</footer>
+      <div class="catalog-column">
+        <section class="catalog-panel" id="api-local" aria-labelledby="titulo-api-local">
+          <h2 id="titulo-api-local">API Local</h2>
+          <ul class="download-list">
+            <li class="download-row" data-manifest="api/winapi.json">
+              <div><h3>Windows</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action download-action-primary" aria-label="Baixar API Local para Windows" hidden>Baixar</a>
+            </li>
+            <li class="download-row" data-manifest="api/api.json">
+              <div><h3>Linux</h3><p data-version>Consultando versão…</p></div>
+              <a class="download-action download-action-primary" aria-label="Baixar API Local para Linux" hidden>Baixar</a>
+            </li>
+          </ul>
+        </section>
 
-<script>
-const BASE = location.origin;
-const DL_ICON = '<svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>';
-
-const PRODUCTS = [
-  { id: 'green', name: 'Pollaris Green' },
-  { id: 'snack', name: 'Pollaris Snack' },
-  { id: 'repasse', name: 'Pollaris Repasse', json: 'repasse/teste.json' },
-];
-
-const INSTALLERS = [
-  { name: 'Instalador Pollaris', json: 'instaladores/instaladores/pollaris/instalador.json' },
-  { name: 'Instalador Prime Data', json: 'instaladores/instaladores/primedata/instalador.json' },
-];
-
-const UTILS = [
-  { name: 'Desinstalador', path: 'instalacao/Desinstalador.exe' },
-  { name: 'MariaDB 11.4 (Windows x64)', path: 'instalacao/mariadb-11.4-winx64.msi' },
-  { name: 'API', path: 'instalacao/Api.zip' },
-  { name: 'Layout Balança', path: 'executaveis/LayoutBalanca.exe' },
-];
-
-function makeItem(name, detail, url) {
-  const div = document.createElement('div');
-  div.className = 'item';
-  div.innerHTML =
-    '<div class="item-info">' +
-      '<span class="item-name">' + esc(name) + '</span>' +
-      (detail ? '<span class="item-detail">' + esc(detail) + '</span>' : '') +
-    '</div>' +
-    '<a class="btn" href="' + esc(url) + '">' + DL_ICON + ' Baixar</a>';
-  return div;
-}
-
-function esc(s) {
-  const d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
-}
-
-async function loadJsonItems(items, containerId, emptyMsg) {
-  const container = document.getElementById(containerId);
-  container.innerHTML = '';
-  let count = 0;
-
-  for (const item of items) {
-    try {
-      const res = await fetch(BASE + '/' + item.json);
-      if (!res.ok) continue;
-      const data = await res.json();
-      if (!data.url) continue;
-      container.appendChild(makeItem(item.name, 'Versão ' + data.versao, data.url));
-      count++;
-    } catch { /* skip */ }
-  }
-
-  if (count === 0) {
-    container.innerHTML = '<div class="empty">' + emptyMsg + '</div>';
-  }
-}
-
-function loadStatic(items, containerId) {
-  const container = document.getElementById(containerId);
-  for (const item of items) {
-    container.appendChild(makeItem(item.name, '', BASE + '/' + item.path));
-  }
-}
-
-loadJsonItems(
-  PRODUCTS.map(prod => ({ name: prod.name, json: prod.json || (prod.id + '/' + prod.id + '.json') })),
-  'products',
-  'Nenhuma atualização disponível no momento.'
-);
-loadJsonItems(
-  INSTALLERS,
-  'installers',
-  'Nenhum instalador disponível no momento.'
-);
-loadStatic(UTILS, 'utils');
-</script>
-
+        <section class="catalog-panel" id="links-uteis" aria-labelledby="titulo-links-uteis">
+          <h2 id="titulo-links-uteis">Links úteis</h2>
+          <ul class="useful-list">
+            <li><a href="suporte/AnyDesk.exe">AnyDesk para suporte</a></li>
+            <li><a href="instalacao/Desinstalador.exe">Desinstalador</a></li>
+            <li><a href="instalacao/mariadb-11.4-winx64.msi">MariaDB 11.4 para Windows x64</a></li>
+            <li><a href="executaveis/LayoutBalanca.exe">Layout Balança</a></li>
+            <li><a href="https://github.com/pollsof/releases/releases">Histórico de releases</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
